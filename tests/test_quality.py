@@ -10,7 +10,7 @@ specifically target:
   - Stat counter consistency (UI badges match DB reality)
   - Concurrent operations (two pulls at once, etc.)
 
-Run with: cd /Users/amre/.minimax/agents/mavis/workspace/locket && ~/.locket-venv/bin/python3 tests/test_quality.py
+Run with: cd <the Locket checkout> && ~/.locket-venv/bin/python3 tests/test_quality.py
 """
 import io
 import json

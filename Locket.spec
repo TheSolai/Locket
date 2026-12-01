@@ -78,8 +78,7 @@ HIDDEN_IMPORTS = [
 ] + collect_submodules("uvicorn")
 
 # Excluded modules — stuff we know we don't need that would bloat the bundle.
-# NOTE: do NOT exclude numpy / PIL — diffusers+transformers need them at
-# runtime. matplotlib stays excluded (we don't use it).
+# matplotlib stays excluded (we don't use it).
 EXCLUDES = [
     "tkinter",
     "test",
@@ -175,7 +174,7 @@ if IS_MACOS:
             "CFBundleShortVersionString": "0.6.0",
             "CFBundleVersion": "0.6.0",
             "NSHumanReadableCopyright": "Copyright © 2026 The Sol AI",
-            "LSMinimumSystemVersion": "11.0",
+            "LSMinimumSystemVersion": "13.0",
             "NSHighResolutionCapable": True,
             "NSRequiresAquaSystemAppearance": False,  # allow dark mode
             "CFBundleDocumentTypes": [],

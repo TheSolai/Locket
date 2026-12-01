@@ -8,14 +8,12 @@
     "ollama_offline": "Ollama is not reachable",
     "ollama_check": "Checking Ollama...",
     "ollama_setup_hint": "Start Ollama, then Locket will detect it automatically.",
-    "image_gen_unsupported": "Image gen needs a model installed — visit the Models tab.",
     "loading": "Loading...",
     "ready": "Ready"
   },
   "nav": {
     "chat": "Chat",
     "memory": "Memory",
-    "art": "Art",
     "models": "Models",
     "settings": "Settings",
     "cards": "Cards",
@@ -62,18 +60,6 @@
     "save_summary": "Save summary",
     "no_summaries": "No session summaries yet.",
     "no_diary": "No diary entries yet."
-  },
-  "art": {
-    "title": "Companion Art",
-    "prompt_placeholder": "Describe what you want to generate...",
-    "negative_prompt": "What to avoid (optional)",
-    "size": "Size",
-    "model": "Model",
-    "seed": "Seed (optional)",
-    "generate": "Generate",
-    "generating": "Generating...",
-    "history": "History",
-    "no_art_yet": "No art yet. Try a prompt."
   },
   "interactions": {
     "pat": "pat",

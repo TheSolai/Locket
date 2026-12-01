@@ -19,11 +19,13 @@ src-tauri/target/
 src-tauri/gen/
 nook-tauri/
 nook-core/
+locket-tauri/
+locket-core/
 
 # Build artifacts
 *.bak-*
 release-staging/
-# OurNook.spec and OurNook-windows.spec ARE committed — the release
+# Locket.spec and Locket-windows.spec ARE committed — the release
 # workflow runs `pyinstaller <spec>` on tag push.
 
 # IDE

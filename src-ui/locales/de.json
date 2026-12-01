@@ -8,14 +8,12 @@
     "ollama_offline": "Ollama is not reachable",
     "ollama_check": "Checking Ollama...",
     "ollama_setup_hint": "Start Ollama, then Locket will detect it automatically.",
-    "image_gen_unsupported": "Image generation requires macOS until Ollama ships Windows support.",
     "loading": "Loading...",
     "ready": "Ready"
   },
   "nav": {
     "chat": "Chat",
     "memory": "Memory",
-    "art": "Art",
     "settings": "Settings",
     "models": "Models",
     "cards": "Cards",
@@ -55,17 +53,5 @@
     "semantic": "Facts about you",
     "diary": "Diary",
     "no_memories": "No memories yet — start chatting."
-  },
-  "art": {
-    "title": "Companion Art",
-    "prompt_placeholder": "Describe what you want to generate...",
-    "negative_prompt": "What to avoid (optional)",
-    "size": "Size",
-    "model": "Model",
-    "seed": "Seed (optional)",
-    "generate": "Generate",
-    "generating": "Generating...",
-    "history": "History",
-    "no_art_yet": "No art yet. Try a prompt."
   }
 }

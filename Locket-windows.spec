@@ -50,6 +50,7 @@ HIDDEN_IMPORTS = [
     "api.enneagram_quiz",
     "api.memory_categories",
     "api.keeper",
+    "api.hardware",
     "aiosqlite",
     "clr_loader",
 ] + collect_submodules("uvicorn")

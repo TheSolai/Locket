@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Locket — Local AI Companion Hub
+Locket — a local-first home for your AI companion
 Entry point. Starts the FastAPI server in a background thread, opens the
 pywebview window, and routes the JS frontend to the local server.
 
@@ -223,7 +223,7 @@ window = webview.create_window(
     min_size=(600, 480),
     resizable=True,
     js_api=None,
-    background_color="#0e0d10",  # matches the v0.7 "Dusk" palette — no white flash
+    background_color="#0e0d10",  # matches the app's dark palette — no white flash
 )
 
 
@@ -277,7 +277,7 @@ def _open_backup():
 
 def _import_card():
     _switch_tab("cards")
-    _js_eval("window.__cardioWantImport = true; window.dispatchEvent(new CustomEvent('cardio-import'))")
+    _js_eval("window.__cardioOpenImport && window.__cardioOpenImport()")
 
 
 def _export_active():
@@ -302,7 +302,7 @@ def _open_docs():
 
 
 def _show_about():
-    _js_eval("alert('Locket v0.1.0\\n\\nLocal-first AI companion hub.\\n100% local. 0% telemetry. 0% subscription.')")
+    _js_eval("alert('Locket v0.6.0\\n\\nA local-first home for your AI companion.\\n100% local. 0% telemetry. 0% subscription.')")
 
 
 from webview import Menu as PyMenu
@@ -332,8 +332,11 @@ MENU = [
     ]),
     PyMenu("View", [
         PyMenuAction("Chat", lambda: _switch_tab("chat")),
+        PyMenuAction("Set up", lambda: _switch_tab("setup")),
+        PyMenuAction("Keep him", lambda: _switch_tab("keep")),
         PyMenuAction("Memory", lambda: _switch_tab("memory")),
-        PyMenuAction("Art", lambda: _switch_tab("art")),
+        PyMenuAction("Diary", lambda: _switch_tab("diary")),
+        PyMenuAction("Inner life", lambda: _switch_tab("inner")),
         PyMenuAction("Models", lambda: _switch_tab("models")),
         PyMenuAction("Cards (Import/Export)", lambda: _switch_tab("cards")),
         PyMenuAction("Settings", lambda: _switch_tab("settings")),

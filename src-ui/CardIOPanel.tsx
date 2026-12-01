@@ -34,6 +34,13 @@ export function CardIOPanel() {
   useEffect(() => {
     window.__cardioExportFormat = exportFormat;
   }, [exportFormat]);
+  // Let the native File → Import Card… menu item open this tab directly
+  useEffect(() => {
+    window.__cardioOpenImport = () => setTab("import");
+    return () => {
+      delete window.__cardioOpenImport;
+    };
+  }, []);
   const [previewFor, setPreviewFor] = useState<string | null>(null);
   const [previewCard, setPreviewCard] = useState<PreviewCard | null>(null);
   const [previewLoading, setPreviewLoading] = useState(false);

@@ -66,7 +66,7 @@ export function MemoryPanel() {
     // Depending on `mem` itself meant every fetchAll() — which sets new
     // store state, changing `mem`'s identity — re-ran this effect, which
     // fetched again: an endless request loop. It matches what ChatPanel
-    // and ArtPanel already do.
+    // already does.
   }, [activeId, mem.fetchAll, mem.loadCategoryCounts]);
 
   if (!activeId) {

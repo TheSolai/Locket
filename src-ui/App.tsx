@@ -3,7 +3,7 @@ import { useEffect } from "react";
 declare global {
   interface Window {
     __cardioExportFormat?: "json" | "png";
-    __cardioWantImport?: boolean;
+    __cardioOpenImport?: () => void;
     __locketTriggerExport?: () => void;
   }
 }

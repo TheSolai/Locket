@@ -16,7 +16,7 @@ Exercises:
   - error cases: empty file, invalid JSON, oversized, malformed PNG
   - card preview endpoint
 
-Run with: cd /Users/amre/.minimax/agents/mavis/workspace/locket && ~/.locket-venv/bin/python3 tests/test_io_flows.py
+Run with: cd <the Locket checkout> && ~/.locket-venv/bin/python3 tests/test_io_flows.py
 Exits 0 on full pass, 1 on any failure.
 """
 import io
