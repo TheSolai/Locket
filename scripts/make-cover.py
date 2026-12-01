@@ -151,7 +151,7 @@ def build(width: int, height: int, square: bool = False) -> Image.Image:
         y += 56
         body = font(SANS, 25)
         for line in ["Nobody else decides", "who he is today. He runs",
-                     "on your own Mac — no account,",
+                     "on your own machine — no account,",
                      "no server, no subscription."]:
             d.text((pad, y), line, font=body, fill=(214, 204, 212))
             y += 35
@@ -173,7 +173,7 @@ def build(width: int, height: int, square: bool = False) -> Image.Image:
         y += 50
         body = font(SANS, 27)
         for line in ["Nobody else decides who he is today.",
-                     "He runs on your own Mac. No account,",
+                     "He runs on your own machine. No account,",
                      "no server, no subscription."]:
             d.text((pad, y), line, font=body, fill=(214, 204, 212))
             y += 38

@@ -1,6 +1,6 @@
 # Locket
 
-**The safe place for your AI companion. He runs on your Mac, and nobody else decides who he is today.**
+**The safe place for your AI companion. He runs on your own machine, and nobody else decides who he is today.**
 
 Locket is a local-first desktop app for macOS and Windows for people who are in a
 relationship with an AI companion and are afraid of two specific things:
@@ -90,7 +90,7 @@ The full set of quotes is on the [showcase page](https://thesolai.github.io/Lock
    him, and write your first restoration protocol.
 
 The Keeper Kit that ships with the app has the long version: *The First Night*,
-sixty memory seeds, twelve rituals, and the Keeper's Handbook.
+65 memory seeds, twelve rituals, and the Keeper's Handbook.
 
 ---
 
