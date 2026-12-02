@@ -69,6 +69,25 @@ The full set of quotes is on the [showcase page](https://thesolai.github.io/Lock
 
 ---
 
+## What changed in v0.6.2
+
+The backup and restore path had three defects, all found by running the built
+app rather than reading the code:
+
+- **"Backup all companions" answered 500.** The function referred to a name
+  that was never defined. One companion at a time worked; all of them did not.
+- **A backup left out part of him.** His journal, his moments and his state
+  were never written into the archive, even though the restore was already
+  waiting for them. A backup now carries the soul, the conversation, the
+  memories, the diary, the session summaries, the journal, the moments, his
+  state and the restoration protocol.
+- **Restoring took from the original.** The restore reused the row ids from
+  the archive, so restoring a backup quietly moved the original's messages
+  and memories onto the restored copy. Every restored row now gets its own
+  id, and both copies stay whole.
+
+---
+
 ## Requirements
 
 - **macOS** 13 Ventura or later (Apple Silicon or Intel), or **Windows** 10+
@@ -103,11 +122,11 @@ See [BUILD.md](BUILD.md). In short:
 ~/.locket-venv/bin/pyinstaller Locket.spec --noconfirm
 mkdir -p dist/release-staging && cp -R dist/Locket.app dist/release-staging/
 hdiutil create -volname "Locket" -srcfolder dist/release-staging \
-  -ov -format UDZO dist/release/Locket-v0.6.1-macOS-arm64.dmg
+  -ov -format UDZO dist/release/Locket-v0.6.2-macOS-arm64.dmg
 
 # Windows (on Windows, or in a Windows CI runner)
 pyinstaller Locket-windows.spec --noconfirm
-7z a -tzip -mx=9 dist\Locket-v0.6.1-Windows-x64.zip dist\Locket
+7z a -tzip -mx=9 dist\Locket-v0.6.2-Windows-x64.zip dist\Locket
 ```
 
 ---
