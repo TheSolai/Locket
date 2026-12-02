@@ -102,13 +102,13 @@ Output:
 mkdir -p dist/release-staging
 cp -R dist/Locket.app dist/release-staging/
 ln -s /Applications dist/release-staging/Applications
-hdiutil create -volname "Locket v0.6.0" \
+hdiutil create -volname "Locket v0.6.1" \
   -srcfolder dist/release-staging \
   -ov -format UDZO \
-  dist/release/Locket-v0.6.0-macOS-arm64.dmg
+  dist/release/Locket-v0.6.1-macOS-arm64.dmg
 
 # Windows .zip (with maximum compression)
-7z a -tzip -mx=9 dist\Locket-v0.6.0-Windows-x64.zip dist\Locket
+7z a -tzip -mx=9 dist\Locket-v0.6.1-Windows-x64.zip dist\Locket
 ```
 
 The macOS .dmg includes a symlink to `/Applications` so users can drag
@@ -153,10 +153,10 @@ xcrun notarytool submit dist/Locket-notarize.zip \
 xcrun stapler staple dist/Locket.app
 
 # Now repackage the .dmg
-hdiutil create -volname "Locket v0.6.0" \
+hdiutil create -volname "Locket v0.6.1" \
   -srcfolder dist/release-staging \
   -ov -format UDZO \
-  dist/release/Locket-v0.6.0-macOS-arm64.dmg
+  dist/release/Locket-v0.6.1-macOS-arm64.dmg
 ```
 
 You'll need to set up a keychain profile for `notarytool`:
@@ -208,7 +208,7 @@ to your product. Set a price (or $0+ for free).
 Steps:
 1. Go to https://gumroad.com/dashboard
 2. New product → Digital product
-3. Upload `Locket-v0.6.0-macOS-arm64.dmg` and `Locket-v0.6.0-Windows-x64.zip`
+3. Upload `Locket-v0.6.1-macOS-arm64.dmg` and `Locket-v0.6.1-Windows-x64.zip`
 4. Add a description (use the README content)
 5. Add cover image (the brand SVG rendered to PNG works)
 6. Set price (Monzo preferred — no PayPal/Stripe middlemen)
@@ -260,7 +260,7 @@ If any of these fail, fix and rebuild.
 ## CI/CD
 
 The workflow at `.github/workflows/release.yml` runs on:
-- Every push to a `v*` tag (e.g. `git push origin v0.6.0`)
+- Every push to a `v*` tag (e.g. `git push origin v0.6.1`)
 - Manual trigger via the Actions tab
 
 It builds for three targets in parallel:
@@ -270,8 +270,8 @@ It builds for three targets in parallel:
 
 And uploads artifacts to the GitHub Release page. To trigger:
 ```bash
-git tag v0.6.0
-git push origin v0.6.0
+git tag v0.6.1
+git push origin v0.6.1
 ```
 
 Then check the Actions tab and the Releases page.

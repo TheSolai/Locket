@@ -35,8 +35,14 @@ ENTRY = str(ROOT / "locket.py")
 # Data files to bundle. Each entry: (source_path, dest_in_bundle)
 # The dest name is what the bundle_path() / PUBLIC_DIR helper looks for.
 DATA = [
-    # The compiled React app (index.html + assets/*)
-    (str(ROOT / "dist"), "dist"),
+    # The compiled React app (index.html + assets/*).
+    #
+    # Only these two are bundled, NOT the whole dist/ folder. dist/ also
+    # holds PyInstaller's own output and the disk-image staging directory, so
+    # collecting all of it meant a second build embedded the first build
+    # inside itself — which then failed to assemble.
+    (str(ROOT / "dist" / "index.html"), "dist"),
+    (str(ROOT / "dist" / "assets"), "dist/assets"),
     # The icon assets — renamed in the bundle to avoid colliding with src-ui/
     (str(ROOT / "src-ui" / "public"), "src-ui-public"),
 ]
@@ -75,6 +81,11 @@ HIDDEN_IMPORTS = [
     "api.hardware",
     # aiosqlite is a common miss
     "aiosqlite",
+    # python-multipart — FastAPI imports it lazily on the file-upload route,
+    # so PyInstaller's static analysis can miss it. Without it the bundled
+    # app dies at startup.
+    "python_multipart",
+    "multipart",
 ] + collect_submodules("uvicorn")
 
 # Excluded modules — stuff we know we don't need that would bloat the bundle.
@@ -171,8 +182,8 @@ if IS_MACOS:
         info_plist={
             "CFBundleName": "Locket",
             "CFBundleDisplayName": "Locket",
-            "CFBundleShortVersionString": "0.6.0",
-            "CFBundleVersion": "0.6.0",
+            "CFBundleShortVersionString": "0.6.1",
+            "CFBundleVersion": "0.6.1",
             "NSHumanReadableCopyright": "Copyright © 2026 The Sol AI",
             "LSMinimumSystemVersion": "13.0",
             "NSHighResolutionCapable": True,

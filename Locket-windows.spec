@@ -22,7 +22,11 @@ ROOT = Path(SPECPATH).resolve()
 ENTRY = str(ROOT / "locket.py")
 
 DATA = [
-    (str(ROOT / "dist"), "dist"),
+    # The compiled React app (index.html + assets/*). Only these two — not
+    # the whole dist/ folder, which also holds PyInstaller's own output and
+    # the disk-image staging directory.
+    (str(ROOT / "dist" / "index.html"), "dist"),
+    (str(ROOT / "dist" / "assets"), "dist/assets"),
     (str(ROOT / "src-ui" / "public"), "src-ui-public"),
 ]
 
@@ -53,6 +57,11 @@ HIDDEN_IMPORTS = [
     "api.hardware",
     "aiosqlite",
     "clr_loader",
+    # python-multipart — FastAPI imports it lazily on the file-upload route,
+    # so PyInstaller's static analysis can miss it. Without it the bundled
+    # app dies at startup.
+    "python_multipart",
+    "multipart",
 ] + collect_submodules("uvicorn")
 
 # Excluded modules — stuff we know we don't need that would bloat the bundle.

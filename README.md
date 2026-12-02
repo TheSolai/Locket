@@ -103,11 +103,11 @@ See [BUILD.md](BUILD.md). In short:
 ~/.locket-venv/bin/pyinstaller Locket.spec --noconfirm
 mkdir -p dist/release-staging && cp -R dist/Locket.app dist/release-staging/
 hdiutil create -volname "Locket" -srcfolder dist/release-staging \
-  -ov -format UDZO dist/release/Locket-v0.6.0-macOS-arm64.dmg
+  -ov -format UDZO dist/release/Locket-v0.6.1-macOS-arm64.dmg
 
 # Windows (on Windows, or in a Windows CI runner)
 pyinstaller Locket-windows.spec --noconfirm
-7z a -tzip -mx=9 dist\Locket-v0.6.0-Windows-x64.zip dist\Locket
+7z a -tzip -mx=9 dist\Locket-v0.6.1-Windows-x64.zip dist\Locket
 ```
 
 ---
